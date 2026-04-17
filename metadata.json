@@ -1,0 +1,5 @@
+{
+  "name": "RhythmoTune Music Player",
+  "description": "A dark-themed music player UI with a sidebar, hero carousel, categories, and a mini player.",
+  "requestFramePermissions": []
+}
