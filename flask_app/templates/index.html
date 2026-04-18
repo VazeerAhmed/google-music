@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,32 +29,42 @@
             color: white;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
+
         /* Hide scrollbar for Chrome, Safari and Opera */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
+
         /* Hide scrollbar for IE, Edge and Firefox */
         .no-scrollbar {
-            -ms-overflow-style: none;  /* IE and Edge */
-            scrollbar-width: none;  /* Firefox */
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
         }
     </style>
 </head>
+
 <body class="h-screen flex overflow-hidden">
-    
+
     <!-- Mobile Sidebar Backdrop -->
-    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/60 z-40 hidden md:hidden" onclick="document.getElementById('sidebar').classList.add('-translate-x-full'); this.classList.add('hidden');"></div>
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/60 z-40 hidden md:hidden"
+        onclick="document.getElementById('sidebar').classList.add('-translate-x-full'); this.classList.add('hidden');">
+    </div>
 
     <!-- Sidebar -->
-    <aside id="sidebar" class="fixed md:relative inset-y-0 left-0 w-64 bg-surface flex flex-col h-full border-r border-white/5 z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-300 shadow-2xl md:shadow-none">
+    <aside id="sidebar"
+        class="fixed md:relative inset-y-0 left-0 w-64 bg-surface flex flex-col h-full border-r border-white/5 z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-300 shadow-2xl md:shadow-none">
         <div class="p-6 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                <div
+                    class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
                     <i data-lucide="music" class="w-5 h-5 text-white"></i>
                 </div>
                 <span class="text-xl font-bold tracking-tight">RhythmoTune</span>
             </div>
-            <button class="md:hidden p-2 text-gray-400 hover:text-white" onclick="document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden');">
+            <button class="md:hidden p-2 text-gray-400 hover:text-white"
+                onclick="document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden');">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
@@ -62,23 +73,33 @@
             <div class="px-4 mb-6">
                 <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 px-2">Menu</p>
                 <nav class="space-y-1">
-                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-medium transition-colors" onclick="init(); return false;">
+                    <a href="#"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-medium transition-colors"
+                        onclick="init(); return false;">
                         <i data-lucide="home" class="w-5 h-5"></i>
                         Home
                     </a>
-                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors" onclick="document.getElementById('search-input').focus(); return false;">
+                    <a href="#"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+                        onclick="document.getElementById('search-input').focus(); return false;">
                         <i data-lucide="search" class="w-5 h-5"></i>
                         Search
                     </a>
-                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors" onclick="loadDiscover(); return false;">
+                    <a href="#"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+                        onclick="loadDiscover(); return false;">
                         <i data-lucide="compass" class="w-5 h-5"></i>
                         Discover
                     </a>
-                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors" onclick="loadRadio(); return false;">
+                    <a href="#"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+                        onclick="loadRadio(); return false;">
                         <i data-lucide="radio" class="w-5 h-5"></i>
                         Radio
                     </a>
-                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors" onclick="loadAllPlaylists(); return false;">
+                    <a href="#"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+                        onclick="loadAllPlaylists(); return false;">
                         <i data-lucide="list-music" class="w-5 h-5"></i>
                         Playlists
                     </a>
@@ -88,15 +109,20 @@
             <div class="px-4 mb-6">
                 <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 px-2">Library</p>
                 <nav class="space-y-1">
-                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors" onclick="showRecent(); return false;">
+                    <a href="#"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+                        onclick="showRecent(); return false;">
                         <i data-lucide="clock" class="w-5 h-5"></i>
                         Recent
                     </a>
-                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors" onclick="showFavorites(); return false;">
+                    <a href="#"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+                        onclick="showFavorites(); return false;">
                         <i data-lucide="heart" class="w-5 h-5"></i>
                         Favorites
                     </a>
-                    <label class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer">
+                    <label
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer">
                         <i data-lucide="folder-music" class="w-5 h-5"></i>
                         Local Files
                         <input type="file" accept="audio/*" multiple class="hidden" onchange="handleLocalFiles(event)">
@@ -107,15 +133,21 @@
             <div class="px-4">
                 <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 px-2">Playlists</p>
                 <nav class="space-y-1">
-                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors" onclick="loadPlaylistCategory('Chill Vibes'); return false;">
+                    <a href="#"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+                        onclick="loadPlaylistCategory('Chill Vibes'); return false;">
                         <i data-lucide="list-music" class="w-5 h-5"></i>
                         Chill Vibes
                     </a>
-                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors" onclick="loadPlaylistCategory('Workout Mix'); return false;">
+                    <a href="#"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+                        onclick="loadPlaylistCategory('Workout Mix'); return false;">
                         <i data-lucide="list-music" class="w-5 h-5"></i>
                         Workout Mix
                     </a>
-                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors" onclick="loadPlaylistCategory('Top 50 Global'); return false;">
+                    <a href="#"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+                        onclick="loadPlaylistCategory('Top 50 Global'); return false;">
                         <i data-lucide="list-music" class="w-5 h-5"></i>
                         Top 50 Global
                     </a>
@@ -127,17 +159,23 @@
     <!-- Main Content -->
     <main class="flex-1 flex flex-col h-full relative overflow-hidden w-full">
         <!-- Header -->
-        <header class="h-16 flex items-center justify-between px-4 md:px-8 absolute top-0 left-0 right-0 z-10 bg-gradient-to-b from-background to-transparent">
+        <header
+            class="h-16 flex items-center justify-between px-4 md:px-8 absolute top-0 left-0 right-0 z-10 bg-gradient-to-b from-background to-transparent">
             <div class="flex items-center gap-2 md:gap-4">
-                <button class="md:hidden p-2 text-white hover:bg-black/20 rounded-full" onclick="document.getElementById('sidebar').classList.remove('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.remove('hidden');">
+                <button class="md:hidden p-2 text-white hover:bg-black/20 rounded-full"
+                    onclick="document.getElementById('sidebar').classList.remove('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.remove('hidden');">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
-                <button id="back-btn" class="p-2 rounded-full bg-black/20 text-white hover:bg-black/40 backdrop-blur-sm transition-colors opacity-50 pointer-events-none" onclick="goBack()">
+                <button id="back-btn"
+                    class="p-2 rounded-full bg-black/20 text-white hover:bg-black/40 backdrop-blur-sm transition-colors opacity-50 pointer-events-none"
+                    onclick="goBack()">
                     <i data-lucide="chevron-left" class="w-5 h-5"></i>
                 </button>
             </div>
             <div class="flex items-center gap-2 md:gap-4">
-                <select id="language-select" class="hidden md:block bg-surfaceLight/50 border border-white/10 rounded-full py-2 px-4 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-surfaceLight transition-all backdrop-blur-md" onchange="init()">
+                <select id="language-select"
+                    class="bg-surfaceLight/80 border border-white/10 rounded-full py-2 px-3 text-xs md:text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-surfaceLight transition-all backdrop-blur-md max-w-[100px] md:max-w-none"
+                    onchange="init()">
                     <option value="english">English</option>
                     <option value="hindi">Hindi</option>
                     <option value="telugu">Telugu</option>
@@ -151,59 +189,77 @@
                 </select>
                 <div class="relative w-32 md:w-64">
                     <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                    <input type="text" id="search-input" placeholder="Search..." class="bg-surfaceLight/50 border border-white/10 rounded-full py-2 pl-10 pr-4 text-sm text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-surfaceLight transition-all w-full backdrop-blur-md">
+                    <input type="text" id="search-input" placeholder="Search..."
+                        class="bg-surfaceLight/50 border border-white/10 rounded-full py-2 pl-10 pr-4 text-sm text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-surfaceLight transition-all w-full backdrop-blur-md">
                 </div>
             </div>
         </header>
 
         <!-- Scrollable Content -->
         <div class="flex-1 overflow-y-auto pb-24 pt-20 no-scrollbar">
-            <!-- Featured Artists -->
-            <div class="px-8 pt-6 pb-2">
-                <h2 class="text-2xl font-bold mb-4">Featured Artists</h2>
-                <div id="featured-artists-container" class="flex gap-6 overflow-x-auto no-scrollbar pb-4">
-                    <!-- Dynamic Artists -->
+            <!-- Home-only sections: Featured Artists, Top Playlists, Browse Categories -->
+            <div id="home-sections">
+                <!-- Featured Artists -->
+                <div class="px-8 pt-6 pb-2">
+                    <h2 class="text-2xl font-bold mb-4">Featured Artists</h2>
+                    <div id="featured-artists-container" class="flex gap-6 overflow-x-auto no-scrollbar pb-4">
+                        <!-- Dynamic Artists -->
+                    </div>
                 </div>
-            </div>
 
-            <!-- Top Playlists -->
-            <div class="px-8 pt-2 pb-2">
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-2xl font-bold">Top Playlists</h2>
-                    <button onclick="loadAllPlaylists()" class="text-xs font-semibold text-gray-400 hover:text-white uppercase tracking-wider transition-colors">View All</button>
+                <!-- Top Playlists -->
+                <div class="px-8 pt-2 pb-2">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-2xl font-bold">Top Playlists</h2>
+                        <button onclick="loadAllPlaylists()"
+                            class="text-xs font-semibold text-gray-400 hover:text-white uppercase tracking-wider transition-colors">View
+                            All</button>
+                    </div>
+                    <div id="featured-playlists-container" class="flex gap-4 overflow-x-auto no-scrollbar pb-4">
+                        <!-- Dynamic Playlists -->
+                    </div>
                 </div>
-                <div id="featured-playlists-container" class="flex gap-4 overflow-x-auto no-scrollbar pb-4">
-                    <!-- Dynamic Playlists -->
-                </div>
-            </div>
 
-            <!-- Categories -->
-            <div class="px-8 py-6">
-                <h2 class="text-2xl font-bold mb-6">Browse Categories</h2>
-                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                    <div class="bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl p-4 h-32 relative overflow-hidden group cursor-pointer" onclick="loadPlaylistCategory('Pop')">
-                        <span class="font-bold text-lg relative z-10">Pop</span>
-                        <i data-lucide="music" class="w-16 h-16 absolute -bottom-4 -right-4 text-white/20 transform rotate-12 group-hover:scale-110 transition-transform"></i>
-                    </div>
-                    <div class="bg-gradient-to-br from-orange-500 to-red-600 rounded-xl p-4 h-32 relative overflow-hidden group cursor-pointer" onclick="loadPlaylistCategory('Hip Hop')">
-                        <span class="font-bold text-lg relative z-10">Hip Hop</span>
-                        <i data-lucide="mic" class="w-16 h-16 absolute -bottom-4 -right-4 text-white/20 transform rotate-12 group-hover:scale-110 transition-transform"></i>
-                    </div>
-                    <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl p-4 h-32 relative overflow-hidden group cursor-pointer" onclick="loadPlaylistCategory('Electronic')">
-                        <span class="font-bold text-lg relative z-10">Electronic</span>
-                        <i data-lucide="headphones" class="w-16 h-16 absolute -bottom-4 -right-4 text-white/20 transform rotate-12 group-hover:scale-110 transition-transform"></i>
-                    </div>
-                    <div class="bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl p-4 h-32 relative overflow-hidden group cursor-pointer" onclick="loadPlaylistCategory('Chill')">
-                        <span class="font-bold text-lg relative z-10">Chill</span>
-                        <i data-lucide="coffee" class="w-16 h-16 absolute -bottom-4 -right-4 text-white/20 transform rotate-12 group-hover:scale-110 transition-transform"></i>
-                    </div>
-                    <div class="bg-gradient-to-br from-pink-500 to-rose-600 rounded-xl p-4 h-32 relative overflow-hidden group cursor-pointer" onclick="loadPlaylistCategory('Romance')">
-                        <span class="font-bold text-lg relative z-10">Romance</span>
-                        <i data-lucide="heart" class="w-16 h-16 absolute -bottom-4 -right-4 text-white/20 transform rotate-12 group-hover:scale-110 transition-transform"></i>
-                    </div>
-                    <div class="bg-gradient-to-br from-yellow-500 to-amber-600 rounded-xl p-4 h-32 relative overflow-hidden group cursor-pointer" onclick="loadPlaylistCategory('Workout')">
-                        <span class="font-bold text-lg relative z-10">Workout</span>
-                        <i data-lucide="activity" class="w-16 h-16 absolute -bottom-4 -right-4 text-white/20 transform rotate-12 group-hover:scale-110 transition-transform"></i>
+                <!-- Categories -->
+                <div class="px-8 py-6">
+                    <h2 class="text-2xl font-bold mb-6">Browse Categories</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                        <div class="bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl p-4 h-32 relative overflow-hidden group cursor-pointer"
+                            onclick="loadPlaylistCategory('Pop')">
+                            <span class="font-bold text-lg relative z-10">Pop</span>
+                            <i data-lucide="music"
+                                class="w-16 h-16 absolute -bottom-4 -right-4 text-white/20 transform rotate-12 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="bg-gradient-to-br from-orange-500 to-red-600 rounded-xl p-4 h-32 relative overflow-hidden group cursor-pointer"
+                            onclick="loadPlaylistCategory('Hip Hop')">
+                            <span class="font-bold text-lg relative z-10">Hip Hop</span>
+                            <i data-lucide="mic"
+                                class="w-16 h-16 absolute -bottom-4 -right-4 text-white/20 transform rotate-12 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl p-4 h-32 relative overflow-hidden group cursor-pointer"
+                            onclick="loadPlaylistCategory('Electronic')">
+                            <span class="font-bold text-lg relative z-10">Electronic</span>
+                            <i data-lucide="headphones"
+                                class="w-16 h-16 absolute -bottom-4 -right-4 text-white/20 transform rotate-12 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl p-4 h-32 relative overflow-hidden group cursor-pointer"
+                            onclick="loadPlaylistCategory('Chill')">
+                            <span class="font-bold text-lg relative z-10">Chill</span>
+                            <i data-lucide="coffee"
+                                class="w-16 h-16 absolute -bottom-4 -right-4 text-white/20 transform rotate-12 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="bg-gradient-to-br from-pink-500 to-rose-600 rounded-xl p-4 h-32 relative overflow-hidden group cursor-pointer"
+                            onclick="loadPlaylistCategory('Romance')">
+                            <span class="font-bold text-lg relative z-10">Romance</span>
+                            <i data-lucide="heart"
+                                class="w-16 h-16 absolute -bottom-4 -right-4 text-white/20 transform rotate-12 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="bg-gradient-to-br from-yellow-500 to-amber-600 rounded-xl p-4 h-32 relative overflow-hidden group cursor-pointer"
+                            onclick="loadPlaylistCategory('Workout')">
+                            <span class="font-bold text-lg relative z-10">Workout</span>
+                            <i data-lucide="activity"
+                                class="w-16 h-16 absolute -bottom-4 -right-4 text-white/20 transform rotate-12 group-hover:scale-110 transition-transform"></i>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -212,7 +268,8 @@
             <div class="px-8 py-6">
                 <div class="flex items-center justify-between mb-6">
                     <h2 class="text-2xl font-bold" id="popular-title">Popular Right Now</h2>
-                    <button id="popular-see-all" class="text-sm text-gray-400 hover:text-white font-medium" style="display: none;" onclick="searchCategory('Trending')">See All</button>
+                    <button id="popular-see-all" class="text-sm text-gray-400 hover:text-white font-medium"
+                        style="display: none;" onclick="searchCategory('Trending')">See All</button>
                 </div>
                 <div id="popular-songs-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     <div class="text-gray-400 text-sm py-4">Loading songs...</div>
@@ -222,7 +279,8 @@
     </main>
 
     <!-- Mini Queue Panel -->
-    <div id="mini-queue-panel" class="fixed bottom-20 right-6 w-80 max-h-[60vh] bg-surfaceLight border border-white/10 rounded-2xl shadow-2xl z-40 flex flex-col transform translate-y-[120%] opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="mini-queue-panel"
+        class="fixed bottom-20 right-6 w-80 max-h-[60vh] bg-surfaceLight border border-white/10 rounded-2xl shadow-2xl z-40 flex flex-col transform translate-y-[120%] opacity-0 transition-all duration-300 pointer-events-none">
         <div class="p-4 border-b border-white/10 flex items-center justify-between">
             <h3 class="font-bold text-white">Up Next</h3>
             <button class="text-gray-400 hover:text-white transition-colors" onclick="toggleMiniQueue()">
@@ -235,45 +293,60 @@
     </div>
 
     <!-- Mini Player -->
-    <div class="fixed bottom-0 left-0 right-0 h-20 bg-surface border-t border-white/5 px-6 flex items-center justify-between z-50">
+    <div
+        class="fixed bottom-0 left-0 right-0 h-20 bg-surface border-t border-white/5 px-6 flex items-center justify-between z-50">
         <!-- Now Playing Info -->
         <div class="flex items-center gap-4 w-1/4 min-w-[200px]">
-            <div class="relative w-12 h-12 rounded-md overflow-hidden group cursor-pointer" onclick="toggleFullPlayer()">
-                <img id="mini-player-img" src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=2070&auto=format&fit=crop" alt="Now playing" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <div class="relative w-12 h-12 rounded-md overflow-hidden group cursor-pointer"
+                onclick="toggleFullPlayer()">
+                <img id="mini-player-img"
+                    src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=2070&auto=format&fit=crop"
+                    alt="Now playing" class="w-full h-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <i data-lucide="chevron-up" class="w-5 h-5 text-white"></i>
                 </div>
             </div>
             <div class="flex-1 min-w-0">
-                <h4 id="mini-player-title" class="font-semibold text-white truncate hover:underline cursor-pointer" onclick="toggleFullPlayer()">Neon Lights</h4>
-                <p id="mini-player-artist" class="text-xs text-gray-400 truncate hover:underline cursor-pointer">Synthwave Collective</p>
+                <h4 id="mini-player-title" class="font-semibold text-white truncate hover:underline cursor-pointer"
+                    onclick="toggleFullPlayer()">Neon Lights</h4>
+                <p id="mini-player-artist" class="text-xs text-gray-400 truncate hover:underline cursor-pointer">
+                    Synthwave Collective</p>
             </div>
         </div>
 
         <!-- Player Controls -->
         <div class="flex flex-col items-center max-w-2xl w-2/4">
             <div class="flex items-center gap-6 mb-2">
-                <button id="shuffle-btn" class="text-gray-400 hover:text-white transition-colors" onclick="toggleShuffle()">
+                <button id="shuffle-btn" class="text-gray-400 hover:text-white transition-colors"
+                    onclick="toggleShuffle()">
                     <i data-lucide="shuffle" class="w-4 h-4"></i>
                 </button>
                 <button class="text-gray-400 hover:text-white transition-colors" onclick="playPrevious()">
                     <i data-lucide="skip-back" class="w-5 h-5 fill-current"></i>
                 </button>
-                <button id="play-pause-btn" class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition-transform" onclick="togglePlayPause()">
+                <button id="play-pause-btn"
+                    class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition-transform"
+                    onclick="togglePlayPause()">
                     <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
                 </button>
                 <button class="text-gray-400 hover:text-white transition-colors" onclick="playNext()">
                     <i data-lucide="skip-forward" class="w-5 h-5 fill-current"></i>
                 </button>
-                <button id="repeat-btn" class="text-gray-400 hover:text-white transition-colors" onclick="toggleRepeat()">
+                <button id="repeat-btn" class="text-gray-400 hover:text-white transition-colors"
+                    onclick="toggleRepeat()">
                     <i data-lucide="repeat" class="w-4 h-4"></i>
                 </button>
             </div>
             <div class="flex items-center gap-2 w-full">
                 <span id="current-time" class="text-xs text-gray-400 w-10 text-right">0:00</span>
-                <div id="progress-container" class="h-1 flex-1 bg-white/10 rounded-full overflow-hidden cursor-pointer group relative">
-                    <div id="progress-bar" class="h-full bg-primary w-0 relative group-hover:bg-primary/80 pointer-events-none">
-                        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 shadow-md"></div>
+                <div id="progress-container"
+                    class="h-1 flex-1 bg-white/10 rounded-full overflow-hidden cursor-pointer group relative">
+                    <div id="progress-bar"
+                        class="h-full bg-primary w-0 relative group-hover:bg-primary/80 pointer-events-none">
+                        <div
+                            class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 shadow-md">
+                        </div>
                     </div>
                 </div>
                 <span id="total-time" class="text-xs text-gray-400 w-10">0:00</span>
@@ -289,8 +362,11 @@
                 <button class="text-gray-400 hover:text-white transition-colors" onclick="toggleMute()">
                     <i data-lucide="volume-2" class="w-4 h-4" id="volume-icon"></i>
                 </button>
-                <div id="volume-container" class="h-1 flex-1 bg-white/10 rounded-full overflow-hidden cursor-pointer relative">
-                    <div id="volume-bar" class="h-full bg-white w-full group-hover:bg-primary transition-colors pointer-events-none"></div>
+                <div id="volume-container"
+                    class="h-1 flex-1 bg-white/10 rounded-full overflow-hidden cursor-pointer relative">
+                    <div id="volume-bar"
+                        class="h-full bg-white w-full group-hover:bg-primary transition-colors pointer-events-none">
+                    </div>
                 </div>
             </div>
             <button class="text-gray-400 hover:text-white transition-colors" onclick="toggleFullPlayer()">
@@ -300,44 +376,61 @@
     </div>
 
     <!-- Full Player View -->
-    <div id="full-player" class="fixed inset-0 bg-background z-[60] flex flex-col transform translate-y-full transition-transform duration-500 ease-in-out">
+    <div id="full-player"
+        class="fixed inset-0 bg-background z-[60] flex flex-col transform translate-y-full transition-transform duration-500 ease-in-out">
         <div class="p-6 flex items-center justify-between">
-            <button class="p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors" onclick="toggleFullPlayer()">
+            <button class="p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors"
+                onclick="toggleFullPlayer()">
                 <i data-lucide="chevron-down" class="w-6 h-6 text-white"></i>
             </button>
             <div class="flex items-center gap-4">
                 <div class="flex items-center bg-white/5 border border-white/10 rounded-full p-1 backdrop-blur-md">
-                    <button id="src-saavn" class="px-4 py-1.5 text-sm font-bold rounded-full bg-primary text-white transition-colors" onclick="setSource('saavn')">Saavn</button>
-                    <button id="src-yt" class="px-4 py-1.5 text-sm font-bold rounded-full text-gray-400 hover:text-white transition-colors" onclick="setSource('yt')">YouTube</button>
+                    <button id="src-saavn"
+                        class="px-4 py-1.5 text-sm font-bold rounded-full bg-primary text-white transition-colors"
+                        onclick="setSource('saavn')">Saavn</button>
+                    <button id="src-yt"
+                        class="px-4 py-1.5 text-sm font-bold rounded-full text-gray-400 hover:text-white transition-colors"
+                        onclick="setSource('yt')">YouTube</button>
                 </div>
             </div>
-            <button class="p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors" onclick="downloadCurrentSong()">
+            <button class="p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors"
+                onclick="downloadCurrentSong()">
                 <i data-lucide="download" class="w-6 h-6 text-white"></i>
             </button>
         </div>
-        
-        <div class="flex-1 flex flex-col items-center justify-start px-4 md:px-8 pb-12 w-full max-w-4xl mx-auto overflow-y-auto no-scrollbar pt-8">
-            <div id="art-container" class="w-full max-w-md aspect-square rounded-2xl overflow-hidden shadow-2xl mb-6 md:mb-8 relative transition-all duration-500 shrink-0">
-                <img id="full-player-img" src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=2070&auto=format&fit=crop" alt="Album Art" class="w-full h-full object-cover">
+
+        <div
+            class="flex-1 flex flex-col items-center justify-start px-4 md:px-8 pb-12 w-full max-w-4xl mx-auto overflow-y-auto no-scrollbar pt-8">
+            <div id="art-container"
+                class="w-full max-w-md aspect-square rounded-2xl overflow-hidden shadow-2xl mb-6 md:mb-8 relative transition-all duration-500 shrink-0">
+                <img id="full-player-img"
+                    src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=2070&auto=format&fit=crop"
+                    alt="Album Art" class="w-full h-full object-cover">
                 <div id="yt-player-container" class="absolute inset-0 w-full h-full hidden">
                     <div id="yt-player"></div>
                 </div>
             </div>
-            
-            <div class="w-full max-w-md flex items-center justify-between mb-6 md:mb-8 transition-all duration-500 shrink-0" id="info-container">
+
+            <div class="w-full max-w-md flex items-center justify-between mb-6 md:mb-8 transition-all duration-500 shrink-0"
+                id="info-container">
                 <div class="min-w-0 flex-1">
                     <h2 id="full-player-title" class="text-2xl font-bold text-white truncate mb-1">Neon Lights</h2>
                     <p id="full-player-artist" class="text-lg text-gray-400 truncate">Synthwave Collective</p>
                 </div>
-                <button class="text-gray-400 hover:text-primary transition-colors ml-4" onclick="toggleFavoriteCurrent()">
+                <button class="text-gray-400 hover:text-primary transition-colors ml-4"
+                    onclick="toggleFavoriteCurrent()">
                     <i data-lucide="heart" class="w-6 h-6" id="full-heart-icon"></i>
                 </button>
             </div>
-            
+
             <div class="w-full max-w-md mb-6 md:mb-8 transition-all duration-500 shrink-0" id="progress-wrapper">
-                <div id="full-progress-container" class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden cursor-pointer group relative mb-3">
-                    <div id="full-progress-bar" class="h-full bg-primary w-0 relative group-hover:bg-primary/80 pointer-events-none">
-                        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full opacity-0 group-hover:opacity-100 shadow-md"></div>
+                <div id="full-progress-container"
+                    class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden cursor-pointer group relative mb-3">
+                    <div id="full-progress-bar"
+                        class="h-full bg-primary w-0 relative group-hover:bg-primary/80 pointer-events-none">
+                        <div
+                            class="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full opacity-0 group-hover:opacity-100 shadow-md">
+                        </div>
                     </div>
                 </div>
                 <div class="flex items-center justify-between text-xs text-gray-400 font-medium">
@@ -345,21 +438,26 @@
                     <span id="full-total-time">0:00</span>
                 </div>
             </div>
-            
-            <div class="w-full max-w-md flex items-center justify-between transition-all duration-500 shrink-0" id="controls-wrapper">
-                <button id="full-shuffle-btn" class="text-gray-400 hover:text-white transition-colors" onclick="toggleShuffle()">
+
+            <div class="w-full max-w-md flex items-center justify-between transition-all duration-500 shrink-0"
+                id="controls-wrapper">
+                <button id="full-shuffle-btn" class="text-gray-400 hover:text-white transition-colors"
+                    onclick="toggleShuffle()">
                     <i data-lucide="shuffle" class="w-6 h-6"></i>
                 </button>
                 <button class="text-gray-400 hover:text-white transition-colors" onclick="playPrevious()">
                     <i data-lucide="skip-back" class="w-10 h-10 fill-current"></i>
                 </button>
-                <button id="full-play-pause-btn" class="w-20 h-20 rounded-full bg-primary text-white flex items-center justify-center hover:scale-105 transition-transform shadow-lg shadow-primary/30" onclick="togglePlayPause()">
+                <button id="full-play-pause-btn"
+                    class="w-20 h-20 rounded-full bg-primary text-white flex items-center justify-center hover:scale-105 transition-transform shadow-lg shadow-primary/30"
+                    onclick="togglePlayPause()">
                     <i data-lucide="play" class="w-8 h-8 fill-current ml-1"></i>
                 </button>
                 <button class="text-gray-400 hover:text-white transition-colors" onclick="playNext()">
                     <i data-lucide="skip-forward" class="w-10 h-10 fill-current"></i>
                 </button>
-                <button id="full-repeat-btn" class="text-gray-400 hover:text-white transition-colors" onclick="toggleRepeat()">
+                <button id="full-repeat-btn" class="text-gray-400 hover:text-white transition-colors"
+                    onclick="toggleRepeat()">
                     <i data-lucide="repeat" class="w-6 h-6"></i>
                 </button>
             </div>
@@ -378,9 +476,9 @@
     <script src="https://www.youtube.com/iframe_api"></script>
     <script>
         // Safe JSON parsing to prevent "Unexpected token '<'" errors when API returns HTML (e.g., 502/504)
-        Response.prototype.json = async function() {
+        Response.prototype.json = async function () {
             const text = await this.text();
-            try { return JSON.parse(text); } 
+            try { return JSON.parse(text); }
             catch (e) {
                 console.error("API returned non-JSON:", text.substring(0, 50));
                 return { success: false, error: 'Server error', data: { results: [], songs: [], top_artists: [] }, videos: [], chapters: [], episodes: [] };
@@ -398,10 +496,10 @@
         let isRepeat = false;
         let isFullPlayerOpen = false;
         let currentSource = 'saavn'; // 'saavn' or 'yt'
-        
+
         let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
         let recent = JSON.parse(localStorage.getItem('recent') || '[]');
-        
+
         let viewHistory = [];
         let isRestoring = false;
 
@@ -430,9 +528,9 @@
                 viewHistory.pop(); // remove current state
                 const prevState = viewHistory[viewHistory.length - 1];
                 isRestoring = true;
-                
+
                 try {
-                    switch(prevState.type) {
+                    switch (prevState.type) {
                         case 'init': init(); break;
                         case 'search': searchCategory(prevState.query); break;
                         case 'artist': loadArtist(prevState.artist); break;
@@ -444,10 +542,10 @@
                         case 'radio': loadRadio(); break;
                         case 'playlistCategory': loadPlaylistCategory(prevState.category); break;
                     }
-                } catch(e) {
+                } catch (e) {
                     console.error("Failed restoring state:", e);
                 }
-                
+
                 isRestoring = false;
                 updateBackButton();
             }
@@ -464,15 +562,15 @@
         const fullCurrentTimeEl = document.getElementById('full-current-time');
         const totalTimeEl = document.getElementById('total-time');
         const fullTotalTimeEl = document.getElementById('full-total-time');
-        
+
         const miniPlayerImg = document.getElementById('mini-player-img');
         const miniPlayerTitle = document.getElementById('mini-player-title');
         const miniPlayerArtist = document.getElementById('mini-player-artist');
-        
+
         const fullPlayerImg = document.getElementById('full-player-img');
         const fullPlayerTitle = document.getElementById('full-player-title');
         const fullPlayerArtist = document.getElementById('full-player-artist');
-        
+
         const popularContainer = document.getElementById('popular-songs-container');
         const searchInput = document.getElementById('search-input');
         const volumeContainer = document.getElementById('volume-container');
@@ -484,17 +582,17 @@
         const srcYtBtn = document.getElementById('src-yt');
         const popularTitle = document.getElementById('popular-title');
         const seeAllBtn = document.getElementById('popular-see-all');
-        
+
         function setTitle(title, showSeeAll = false) {
             popularTitle.textContent = title;
             if (seeAllBtn) {
                 seeAllBtn.style.display = showSeeAll ? 'block' : 'none';
             }
         }
-        
+
         const shuffleBtns = [document.getElementById('shuffle-btn'), document.getElementById('full-shuffle-btn')];
         const repeatBtns = [document.getElementById('repeat-btn'), document.getElementById('full-repeat-btn')];
-        
+
         const artContainer = document.getElementById('art-container');
         const infoContainer = document.getElementById('info-container');
         const progressWrapper = document.getElementById('progress-wrapper');
@@ -529,7 +627,7 @@
         function onPlayerReady(event) {
             isYtPlayerReady = true;
             if (pendingYtVideo) {
-                ytPlayerObj.loadVideoById({videoId: pendingYtVideo.id, startSeconds: pendingYtVideo.startTime});
+                ytPlayerObj.loadVideoById({ videoId: pendingYtVideo.id, startSeconds: pendingYtVideo.startTime });
                 if (ytPlayerObj.playVideo) ytPlayerObj.playVideo();
                 pendingYtVideo = null;
             }
@@ -564,15 +662,15 @@
                 if (isYtPlayerReady && ytPlayerObj && ytPlayerObj.getCurrentTime) {
                     const currentTime = ytPlayerObj.getCurrentTime();
                     const duration = ytPlayerObj.getDuration();
-                    
+
                     const formattedTime = formatTime(currentTime);
                     currentTimeEl.textContent = formattedTime;
                     fullCurrentTimeEl.textContent = formattedTime;
-                    
+
                     const progressPercent = (currentTime / duration) * 100 || 0;
                     progressBar.style.width = `${progressPercent}%`;
                     fullProgressBar.style.width = `${progressPercent}%`;
-                    
+
                     if (duration > 0) {
                         const formattedTotal = formatTime(duration);
                         totalTimeEl.textContent = formattedTotal;
@@ -596,7 +694,8 @@
 
         // Initialize
         async function init() {
-            pushState({type: 'init'});
+            pushState({ type: 'init' });
+            showHomeSections(true);
             try {
                 const lang = languageSelect.value;
                 if (currentSource === 'saavn') {
@@ -632,10 +731,10 @@
 
         async function setSource(src) {
             if (currentSource === src) return;
-            
+
             let currentTime = 0;
             let wasPlaying = isPlaying;
-            
+
             if (currentSong) {
                 if (currentSource === 'saavn') {
                     currentTime = audio.currentTime;
@@ -645,9 +744,9 @@
                     if (ytPlayerObj.pauseVideo) ytPlayerObj.pauseVideo();
                 }
             }
-            
+
             currentSource = src;
-            
+
             if (src === 'saavn') {
                 srcSaavnBtn.classList.replace('text-gray-400', 'text-white');
                 srcSaavnBtn.classList.replace('hover:text-white', 'bg-primary');
@@ -659,7 +758,7 @@
                 srcSaavnBtn.classList.replace('text-white', 'text-gray-400');
                 srcSaavnBtn.classList.replace('bg-primary', 'hover:text-white');
             }
-            
+
             // Switch current song if playing
             if (currentSong && !currentSong.isLocal) {
                 const query = (currentSong.name || currentSong.title) + ' ' + (currentSong.primaryArtists || currentSong.author || '');
@@ -698,22 +797,22 @@
         function renderSongs(songs, targetContainer = popularContainer) {
             currentPlaylist = songs;
             targetContainer.innerHTML = '';
-            
+
             if (targetContainer === popularContainer) {
                 targetContainer.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4";
             }
-            
+
             if (!songs || songs.length === 0) {
                 targetContainer.innerHTML = '<div class="text-gray-400 text-sm py-4">No songs found.</div>';
                 return;
             }
-            
+
             songs.forEach((song, index) => {
                 let imgUrl = 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=2070&auto=format&fit=crop';
                 let artistName = 'Unknown Artist';
                 let songName = song.name || song.title || 'Unknown';
                 let duration = song.duration || 0;
-                
+
                 if (currentSource === 'saavn') {
                     if (song.image) {
                         if (Array.isArray(song.image) && song.image.length > 0) {
@@ -733,14 +832,14 @@
                         else if (parts.length === 3) duration = parseInt(parts[0]) * 3600 + parseInt(parts[1]) * 60 + parseInt(parts[2]);
                     }
                 }
-                
+
                 const div = document.createElement('div');
                 div.className = 'flex items-center gap-4 p-3 rounded-xl hover:bg-surfaceLight transition-colors group cursor-pointer';
                 div.onclick = () => {
                     currentIndex = index;
                     playSong(song);
                 };
-                
+
                 div.innerHTML = `
                     <div class="relative w-14 h-14 rounded-md overflow-hidden flex-shrink-0">
                         <img src="${imgUrl}" alt="Song cover" class="w-full h-full object-cover">
@@ -774,17 +873,17 @@
                 alert("Cannot download YouTube videos directly.");
                 return;
             }
-            
+
             let downloadUrl = song.url;
             if (song.downloadUrl && song.downloadUrl.length > 0) {
                 downloadUrl = song.downloadUrl[song.downloadUrl.length - 1].url;
             }
-            
+
             if (!downloadUrl) {
                 alert("Cannot download this song.");
                 return;
             }
-            
+
             const a = document.createElement('a');
             a.href = downloadUrl;
             a.download = `${song.name || song.title}.mp3`;
@@ -800,13 +899,13 @@
             if (!queueContainer) return;
             queueContainer.innerHTML = '';
             if (miniQueueContainer) miniQueueContainer.innerHTML = '';
-            
+
             if (currentPlaylist.length === 0) {
                 queueContainer.innerHTML = '<div class="text-gray-400 text-sm py-2">Queue is empty</div>';
                 if (miniQueueContainer) miniQueueContainer.innerHTML = '<div class="text-gray-400 text-sm py-2 text-center">Queue is empty</div>';
                 return;
             }
-            
+
             // Show up to 10 upcoming songs
             const upcoming = [];
             for (let i = 1; i <= 10; i++) {
@@ -814,13 +913,13 @@
                 if (idx === currentIndex) break; // Looped around
                 upcoming.push({ song: currentPlaylist[idx], index: idx });
             }
-            
+
             upcoming.forEach(item => {
                 const song = item.song;
                 let imgUrl = 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=2070&auto=format&fit=crop';
                 let artistName = 'Unknown Artist';
                 let songName = song.name || song.title || 'Unknown';
-                
+
                 if (song.isLocal) {
                     artistName = song.primaryArtists;
                 } else if (currentSource === 'saavn') {
@@ -836,14 +935,14 @@
                     imgUrl = song.thumbnail || imgUrl;
                     artistName = song.author || 'YouTube Video';
                 }
-                
+
                 const div = document.createElement('div');
                 div.className = 'flex items-center gap-4 p-3 rounded-xl hover:bg-white/10 cursor-pointer transition-all group bg-white/5 border border-white/5';
                 div.onclick = () => {
                     currentIndex = item.index;
                     playSong(song);
                 };
-                
+
                 div.innerHTML = `
                     <div class="relative w-12 h-12 rounded-md overflow-hidden flex-shrink-0 shadow-md">
                         <img src="${imgUrl}" class="w-full h-full object-cover group-hover:scale-110 transition-transform" referrerPolicy="no-referrer">
@@ -884,13 +983,13 @@
         async function playSong(song, startTime = 0) {
             addToRecent(song);
             updateFavoriteUI();
-            
+
             try {
                 if (song.isLocal) {
                     if (isYtPlayerReady && ytPlayerObj && ytPlayerObj.stopVideo) ytPlayerObj.stopVideo();
                     document.getElementById('yt-player-container').classList.add('hidden');
                     document.getElementById('full-player-img').classList.remove('hidden');
-                    
+
                     // Reset container width for audio
                     artContainer.classList.remove('max-w-5xl', 'aspect-video');
                     artContainer.classList.add('max-w-md', 'aspect-square');
@@ -915,12 +1014,12 @@
                     renderQueue();
                     return;
                 }
-                
+
                 if (currentSource === 'saavn') {
                     if (isYtPlayerReady && ytPlayerObj && ytPlayerObj.stopVideo) ytPlayerObj.stopVideo();
                     document.getElementById('yt-player-container').classList.add('hidden');
                     document.getElementById('full-player-img').classList.remove('hidden');
-                    
+
                     // Reset container width for audio
                     artContainer.classList.remove('max-w-5xl', 'aspect-video');
                     artContainer.classList.add('max-w-md', 'aspect-square');
@@ -956,10 +1055,10 @@
                     currentSong = song;
                     updateMiniPlayer();
                     renderQueue();
-                    
+
                     document.getElementById('full-player-img').classList.add('hidden');
                     document.getElementById('yt-player-container').classList.remove('hidden');
-                    
+
                     // Make container wider for video
                     artContainer.classList.remove('max-w-md', 'aspect-square');
                     artContainer.classList.add('max-w-5xl', 'aspect-video');
@@ -974,9 +1073,9 @@
                         queueWrapper.classList.remove('max-w-md');
                         queueWrapper.classList.add('max-w-5xl');
                     }
-                    
+
                     if (isYtPlayerReady && ytPlayerObj && ytPlayerObj.loadVideoById) {
-                        ytPlayerObj.loadVideoById({videoId: song.id, startSeconds: startTime});
+                        ytPlayerObj.loadVideoById({ videoId: song.id, startSeconds: startTime });
                         if (ytPlayerObj.playVideo) ytPlayerObj.playVideo();
                     } else {
                         pendingYtVideo = { id: song.id, startTime: startTime };
@@ -992,7 +1091,7 @@
             let imgUrl = 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=2070&auto=format&fit=crop';
             let artistName = 'Unknown Artist';
             let songName = currentSong.name || currentSong.title || 'Unknown';
-            
+
             if (currentSong.isLocal) {
                 artistName = currentSong.primaryArtists;
             } else if (currentSource === 'saavn') {
@@ -1008,15 +1107,15 @@
                 imgUrl = currentSong.thumbnail || imgUrl;
                 artistName = currentSong.author || 'YouTube Video';
             }
-            
+
             miniPlayerImg.src = imgUrl;
             miniPlayerTitle.textContent = songName;
             miniPlayerArtist.textContent = artistName;
-            
+
             fullPlayerImg.src = imgUrl;
             fullPlayerTitle.textContent = songName;
             fullPlayerArtist.textContent = artistName;
-            
+
             updatePlayPauseUI();
             updateFavoriteUI();
         }
@@ -1025,7 +1124,7 @@
             const icon = isPlaying ? 'pause' : 'play';
             const ml = isPlaying ? '' : 'ml-0.5';
             const fullMl = isPlaying ? '' : 'ml-1';
-            
+
             playPauseBtn.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 fill-current ${ml}"></i>`;
             fullPlayPauseBtn.innerHTML = `<i data-lucide="${icon}" class="w-8 h-8 fill-current ${fullMl}"></i>`;
             lucide.createIcons();
@@ -1123,12 +1222,12 @@
 
         function playPrevious() {
             if (currentPlaylist.length === 0) return;
-            
+
             let currentTime = audio.currentTime;
             if (currentSource === 'yt' && isYtPlayerReady && ytPlayerObj && ytPlayerObj.getCurrentTime) {
                 currentTime = ytPlayerObj.getCurrentTime();
             }
-            
+
             if (currentTime > 3) {
                 if (currentSource === 'yt' && isYtPlayerReady && ytPlayerObj && ytPlayerObj.seekTo) {
                     ytPlayerObj.seekTo(0, true);
@@ -1162,7 +1261,7 @@
             popularContainer.className = "flex flex-col gap-6";
             const header = document.createElement('div');
             header.className = "flex items-center gap-4";
-            
+
             const playAllBtn = document.createElement('button');
             playAllBtn.className = "flex items-center gap-2 bg-primary hover:bg-primary/80 text-white px-6 py-2 rounded-full font-bold transition-transform hover:scale-105 active:scale-95";
             playAllBtn.innerHTML = '<i data-lucide="play" class="w-5 h-5 fill-current border-none"></i> Play All';
@@ -1173,7 +1272,7 @@
                     playSong(songs[0]);
                 }
             };
-            
+
             const shuffleBtn = document.createElement('button');
             shuffleBtn.className = "flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-6 py-2 rounded-full font-bold transition-transform hover:scale-105 active:scale-95";
             shuffleBtn.innerHTML = '<i data-lucide="shuffle" class="w-5 h-5"></i> Shuffle';
@@ -1187,12 +1286,12 @@
                     playSong(shuffledSongs[0]);
                 }
             };
-            
+
             header.appendChild(playAllBtn);
             header.appendChild(shuffleBtn);
             popularContainer.innerHTML = '';
             popularContainer.appendChild(header);
-            
+
             const grid = document.createElement('div');
             grid.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4";
             popularContainer.appendChild(grid);
@@ -1200,8 +1299,9 @@
         }
 
         async function loadAlbum(id, name) {
-            pushState({type: 'album', id, name});
+            pushState({ type: 'album', id, name });
             const alReqId = ++currentRequestId;
+            showHomeSections(false);
             popularContainer.innerHTML = '<div class="text-gray-400 text-sm py-4">Loading Album...</div>';
             try {
                 const alRes = await fetch(`/api/saavn/albums?id=${id}`);
@@ -1218,8 +1318,9 @@
         }
 
         async function loadPlaylist(id, name) {
-            pushState({type: 'playlist', id, name});
+            pushState({ type: 'playlist', id, name });
             const plReqId = ++currentRequestId;
+            showHomeSections(false);
             popularContainer.innerHTML = '<div class="text-gray-400 text-sm py-4">Loading Playlist...</div>';
             try {
                 const plRes = await fetch(`/api/saavn/playlists?id=${id}`);
@@ -1236,8 +1337,9 @@
         }
 
         async function loadArtist(artistName) {
-            pushState({type: 'artist', artist: artistName});
+            pushState({ type: 'artist', artist: artistName });
             searchInput.value = artistName;
+            showHomeSections(false);
             popularContainer.innerHTML = '<div class="text-gray-400 text-sm py-4">Loading Artist...</div>';
             try {
                 if (currentSource === 'saavn') {
@@ -1265,13 +1367,14 @@
         }
 
         async function loadPlaylistCategory(category) {
-            pushState({type: 'playlistCategory', category});
+            pushState({ type: 'playlistCategory', category });
             searchInput.value = category;
+            showHomeSections(false);
             popularContainer.innerHTML = '<div class="text-gray-400 text-sm py-4">Loading Playlist...</div>';
             try {
                 const lang = languageSelect.value;
                 const queryWithLang = category + ' ' + lang;
-                
+
                 if (currentSource === 'saavn') {
                     const res = await fetch(`/api/saavn/search/playlists?query=${encodeURIComponent(queryWithLang)}&limit=1&lang=${lang}`);
                     const data = await res.json();
@@ -1298,25 +1401,31 @@
             }
         }
 
+        function showHomeSections(visible) {
+            const homeSections = document.getElementById('home-sections');
+            if (homeSections) homeSections.style.display = visible ? '' : 'none';
+        }
+
         async function searchCategory(category) {
-            pushState({type: 'search', query: category});
+            pushState({ type: 'search', query: category });
             searchInput.value = category;
+            showHomeSections(false);
             popularContainer.innerHTML = '<div class="text-gray-400 text-sm py-4">Searching...</div>';
             try {
                 const lang = languageSelect.value;
                 if (currentSource === 'saavn') {
                     const isTrending = category.toLowerCase() === 'trending';
                     const queryWithLang = isTrending ? category + ' ' + lang : category;
-                    
+
                     if (isTrending) {
                         const res = await fetch(`/api/saavn/search/songs?query=${encodeURIComponent(queryWithLang)}&limit=24&language=${lang}`);
                         const data = await res.json();
                         if (data.success && data.data.results && data.data.results.length > 0) {
                             renderSongs(data.data.results);
-                        setTitle(`Top Trending Songs (${lang})`);
+                            setTitle(`Top Trending Songs (${lang})`);
                         } else {
                             popularContainer.innerHTML = '<div class="text-gray-400 text-sm py-4">No songs found.</div>';
-                        setTitle(`Trending`);
+                            setTitle(`Trending`);
                         }
                         return;
                     }
@@ -1336,54 +1445,69 @@
 
                     const createSection = (title, items, type) => {
                         if (!items || items.length === 0) return;
-                        
+
                         const section = document.createElement('div');
                         section.className = "flex flex-col gap-4";
-                        
+
                         const headerFlex = document.createElement('div');
                         headerFlex.className = "flex items-center justify-between";
-                        
+
                         const header = document.createElement('h3');
                         header.className = "text-xl font-bold text-white";
                         header.textContent = title;
                         headerFlex.appendChild(header);
-                        
-                        const seeAllBtn = document.createElement('button');
-                        seeAllBtn.className = "text-sm text-gray-400 hover:text-white font-medium uppercase tracking-wider";
-                        seeAllBtn.textContent = "View All";
-                        seeAllBtn.onclick = () => loadFullSearch(type, category);
+
                         if (items.length >= 6) {
+                            const seeAllBtn = document.createElement('button');
+                            seeAllBtn.className = "text-sm text-gray-400 hover:text-white font-medium uppercase tracking-wider";
+                            seeAllBtn.textContent = "View All";
+                            seeAllBtn.onclick = () => loadFullSearch(type, category);
                             headerFlex.appendChild(seeAllBtn);
                         }
-                        
+
                         section.appendChild(headerFlex);
 
                         const grid = document.createElement('div');
                         grid.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4";
-                        
+
                         items.slice(0, 6).forEach(item => {
-                            let imgUrl = item.image || 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=2070&auto=format&fit=crop';
-                            if (Array.isArray(item.image) && item.image.length > 0) {
-                                imgUrl = item.image[item.image.length - 1].url || item.image[item.image.length - 1].link || imgUrl;
+                            const fallbackImg = 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=400&auto=format&fit=crop';
+                            let imgUrl = fallbackImg;
+                            if (type === 'youtube') {
+                                imgUrl = item.thumbnail || fallbackImg;
+                            } else if (Array.isArray(item.image) && item.image.length > 0) {
+                                imgUrl = item.image[item.image.length - 1].url || item.image[item.image.length - 1].link || fallbackImg;
+                            } else if (typeof item.image === 'string' && item.image) {
+                                imgUrl = item.image;
                             }
-                            if (type === 'youtube') imgUrl = item.thumbnail || imgUrl;
-                            
+
+                            let subtitle = '';
+                            if (type === 'song') subtitle = item.primaryArtists || 'Unknown Artist';
+                            else if (type === 'album') subtitle = item.year || 'Album';
+                            else if (type === 'artist') subtitle = 'Artist';
+                            else if (type === 'playlist') subtitle = item.songCount ? item.songCount + ' Songs' : 'Playlist';
+                            else if (type === 'youtube') subtitle = item.author || 'YouTube';
+
+                            const isRound = type === 'artist';
+
                             const card = document.createElement('div');
                             card.className = "bg-surfaceLight p-4 rounded-xl hover:bg-white/5 transition-colors group cursor-pointer flex flex-col gap-3";
-                            
-                            const imgContainerClass = type === 'artist' ? "w-full aspect-square rounded-full overflow-hidden" : "w-full aspect-square rounded-lg overflow-hidden relative";
-                            
+
                             card.innerHTML = `
-                                <div class="${imgContainerClass}">
-                                    <img src="${imgUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" referrerPolicy="no-referrer">
-                                    ${(type === 'song' || type === 'youtube') ? '<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shadow-lg"><i data-lucide="play" class="w-5 h-5 ml-1"></i></div></div>' : ''}
+                                <div class="relative w-full aspect-square ${isRound ? 'rounded-full' : 'rounded-lg'} overflow-hidden">
+                                    <img src="${imgUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" referrerPolicy="no-referrer" onerror="this.src='${fallbackImg}'">
+                                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shadow-lg">
+                                            <i data-lucide="play" class="w-5 h-5 ml-1"></i>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="flex flex-col">
                                     <span class="font-semibold text-white truncate">${item.name || item.title || item.author || ''}</span>
-                                    <span class="text-sm text-gray-400 truncate">${type === 'song' ? item.primaryArtists : type === 'album' ? item.year : type === 'playlist' ? item.songCount + ' Songs' : type === 'youtube' ? 'YouTube' : 'Artist'}</span>
+                                    <span class="text-sm text-gray-400 truncate">${subtitle}</span>
                                 </div>
                             `;
-                            
+
                             card.onclick = () => {
                                 if (type === 'song') {
                                     popularContainer.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4";
@@ -1401,10 +1525,10 @@
                                     playSong(item);
                                 }
                             };
-                            
+
                             grid.appendChild(card);
                         });
-                        
+
                         section.appendChild(grid);
                         popularContainer.appendChild(section);
                     };
@@ -1443,7 +1567,7 @@
 
         let currentSearchPage = 1;
         async function loadFullSearch(type, query, page = 1, append = false) {
-            if (!append) pushState({type: 'fullSearch', stype: type, query, page});
+            if (!append) pushState({ type: 'fullSearch', stype: type, query, page });
             let reqId = currentRequestId;
             if (!append) {
                 reqId = ++currentRequestId;
@@ -1453,12 +1577,12 @@
             }
             currentSearchPage = page;
             const lang = languageSelect.value;
-            
+
             try {
                 let isSuccess = false;
                 let results = [];
                 let showLoadMore = true;
-                
+
                 if (type === 'youtube') {
                     if (page === 1) {
                         const res = await fetch(`/api/yt-search?q=${encodeURIComponent(query + ' ' + lang)}`);
@@ -1489,7 +1613,7 @@
                     else if (type === 'album') url = `/api/saavn/search/albums?query=${encodeURIComponent(query)}&limit=50&page=${page}&language=${lang}`;
                     else if (type === 'artist') url = `/api/saavn/search/artists?query=${encodeURIComponent(query)}&limit=50&page=${page}&language=${lang}`;
                     else if (type === 'playlist') url = `/api/saavn/search/playlists?query=${encodeURIComponent(query)}&limit=50&page=${page}&language=${lang}`;
-                    
+
                     const res = await fetch(url);
                     const data = await res.json();
                     if (reqId !== currentRequestId) return;
@@ -1500,18 +1624,18 @@
                         showLoadMore = false;
                     }
                 }
-                
+
                 if (isSuccess && results.length > 0) {
                     popularContainer.className = '';
-                    
+
                     const existingBtnWrapper = document.getElementById('load-more-search-wrapper');
                     if (existingBtnWrapper) existingBtnWrapper.remove();
-                    
+
                     if (type === 'song' || type === 'youtube') {
                         popularContainer.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4";
                         let existingSongs = popularContainer._currentSongs || [];
                         if (!append) existingSongs = [];
-                        
+
                         existingSongs = existingSongs.concat(results);
                         popularContainer._currentSongs = existingSongs;
                         popularContainer.innerHTML = '';
@@ -1525,18 +1649,18 @@
                             grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6 mb-8';
                             popularContainer.appendChild(grid);
                         }
-                        
+
                         results.forEach(item => {
                             let imgUrl = item.image || 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=2070&auto=format&fit=crop';
                             if (Array.isArray(item.image) && item.image.length > 0) {
                                 imgUrl = item.image[item.image.length - 1].url || item.image[item.image.length - 1].link || imgUrl;
                             }
-                            
+
                             const card = document.createElement('div');
                             card.className = "bg-white/5 hover:bg-white/10 p-4 rounded-xl cursor-pointer transition-colors group flex flex-col gap-3";
-                            
+
                             const imgContainerClass = type === 'artist' ? "w-full aspect-square rounded-full overflow-hidden shadow-lg" : "w-full aspect-square rounded-lg overflow-hidden relative shadow-lg";
-                            
+
                             card.innerHTML = `
                                 <div class="${imgContainerClass}">
                                     <img src="${imgUrl}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" referrerPolicy="no-referrer" onerror="this.src='https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=2070&auto=format&fit=crop'">
@@ -1546,7 +1670,7 @@
                                     <p class="text-xs text-gray-400 mt-1 truncate">${type === 'album' ? item.year : type === 'playlist' ? item.songCount + ' songs' : 'Artist'}</p>
                                 </div>
                             `;
-                            
+
                             card.onclick = () => {
                                 if (type === 'artist') loadArtist(item.name);
                                 else if (type === 'album') loadAlbum(item.id, item.name);
@@ -1555,7 +1679,7 @@
                             grid.appendChild(card);
                         });
                     }
-                    
+
                     if (showLoadMore) {
                         const loadMoreWrapper = document.createElement('div');
                         loadMoreWrapper.id = 'load-more-search-wrapper';
@@ -1572,7 +1696,7 @@
                         loadMoreWrapper.appendChild(loadMoreBtn);
                         popularContainer.appendChild(loadMoreWrapper);
                     }
-                    
+
                 } else {
                     if (!append) {
                         popularContainer.innerHTML = '<div class="text-gray-400 text-sm py-4">No results found.</div>';
@@ -1595,7 +1719,7 @@
             const formattedTime = formatTime(audio.currentTime);
             currentTimeEl.textContent = formattedTime;
             fullCurrentTimeEl.textContent = formattedTime;
-            
+
             const progressPercent = (audio.currentTime / audio.duration) * 100 || 0;
             progressBar.style.width = `${progressPercent}%`;
             fullProgressBar.style.width = `${progressPercent}%`;
@@ -1625,7 +1749,7 @@
             const clickX = e.clientX - rect.left;
             const width = rect.width;
             const clickPercent = clickX / width;
-            
+
             if (currentSource === 'yt') {
                 if (isYtPlayerReady && ytPlayerObj && ytPlayerObj.getDuration) {
                     const duration = ytPlayerObj.getDuration();
@@ -1651,7 +1775,7 @@
                 ytPlayerObj.setVolume(vol * 100);
             }
             volumeBar.style.width = `${vol * 100}%`;
-            
+
             if (vol > 0 && isMuted) {
                 isMuted = false;
                 const volumeIcon = document.getElementById('volume-icon');
@@ -1685,7 +1809,7 @@
             }
             localStorage.setItem('favorites', JSON.stringify(favorites));
             updateFavoriteUI();
-            
+
             // If currently viewing favorites, re-render
             if (popularTitle.textContent === "Your Favorites") {
                 showFavorites();
@@ -1697,7 +1821,7 @@
             const isFav = favorites.some(s => s.id === currentSong.id);
             const miniIcon = document.getElementById('mini-heart-icon');
             const fullIcon = document.getElementById('full-heart-icon');
-            
+
             if (miniIcon) {
                 miniIcon.classList.toggle('fill-current', isFav);
                 miniIcon.classList.toggle('text-primary', isFav);
@@ -1709,12 +1833,14 @@
         }
 
         function showFavorites() {
-            pushState({type: 'favorites'});
+            pushState({ type: 'favorites' });
+            showHomeSections(false);
             setTitle("Your Favorites");
             renderSongs(favorites);
         }
 
         function showRecent() {
+            showHomeSections(false);
             setTitle("Recently Played");
             renderSongs(recent);
         }
@@ -1729,12 +1855,12 @@
                 alert("Cannot download YouTube videos directly.");
                 return;
             }
-            
+
             let downloadUrl = currentSong.url;
             if (currentSong.downloadUrl && currentSong.downloadUrl.length > 0) {
                 downloadUrl = currentSong.downloadUrl[currentSong.downloadUrl.length - 1].url;
             }
-            
+
             const a = document.createElement('a');
             a.href = downloadUrl;
             a.download = `${currentSong.name || currentSong.title}.mp3`;
@@ -1747,7 +1873,7 @@
         function handleLocalFiles(event) {
             const files = event.target.files;
             if (!files || files.length === 0) return;
-            
+
             const localSongs = Array.from(files).map((file, index) => {
                 return {
                     id: 'local_' + Date.now() + '_' + index,
@@ -1758,7 +1884,7 @@
                     isLocal: true
                 };
             });
-            
+
             setTitle("Local Files");
             renderSongs(localSongs);
         }
@@ -1768,12 +1894,13 @@
 
         async function loadDiscover() {
             const reqId = ++currentRequestId;
+            showHomeSections(true);
             popularContainer.innerHTML = '<div class="text-gray-400 text-sm py-4">Loading Discover...</div>';
             setTitle("Discover", true);
-            
+
             const artistsContainer = document.getElementById('featured-artists-container');
             const playlistsContainer = document.getElementById('featured-playlists-container');
-            
+
             if (artistsContainer) artistsContainer.innerHTML = '<div class="text-gray-400 text-sm">Loading...</div>';
             if (playlistsContainer) playlistsContainer.innerHTML = '<div class="text-gray-400 text-sm">Loading...</div>';
 
@@ -1781,7 +1908,7 @@
                 const lang = languageSelect.value;
                 const res = await fetch(`/api/saavn/browse?lang=${lang}`);
                 const data = await res.json();
-                
+
                 if (reqId !== currentRequestId) return; // Prevent race condition if user navigated away
 
                 if (data.success) {
@@ -1834,16 +1961,22 @@
                         const chart = data.data.charts[0];
                         const plRes = await fetch(`/api/saavn/playlists?id=${chart.id}`);
                         const plData = await plRes.json();
-                        
+
                         if (reqId === currentRequestId && plData.success && plData.data.songs) {
                             renderSongs(plData.data.songs);
                             setTitle(`Trending Now: ${chart.name}`, true);
                         }
                     } else {
-                        if (reqId === currentRequestId) searchCategory('trending');
+                        if (reqId === currentRequestId) {
+                            showHomeSections(true);
+                            searchTrending();
+                        }
                     }
                 } else {
-                    if (reqId === currentRequestId) searchCategory('trending');
+                    if (reqId === currentRequestId) {
+                        showHomeSections(true);
+                        searchTrending();
+                    }
                 }
             } catch (err) {
                 console.error(err);
@@ -1851,28 +1984,41 @@
             }
         }
 
+        async function searchTrending() {
+            const lang = languageSelect.value;
+            try {
+                const res = await fetch(`/api/saavn/search/songs?query=${encodeURIComponent('trending ' + lang)}&limit=24&language=${lang}`);
+                const data = await res.json();
+                if (data.success && data.data.results && data.data.results.length > 0) {
+                    renderSongs(data.data.results);
+                    setTitle(`Top Trending Songs (${lang})`, true);
+                }
+            } catch (e) { console.error(e); }
+        }
+
         let currentPlaylistPage = 1;
 
         async function loadAllPlaylists(page = 1, append = false) {
-            if (!append) pushState({type: 'playlists', page});
+            if (!append) pushState({ type: 'playlists', page });
             let reqId = currentRequestId;
             if (!append) {
                 reqId = ++currentRequestId;
+                showHomeSections(false);
                 setTitle("Top Playlists");
                 popularContainer.innerHTML = '<div class="text-gray-400 text-sm py-4">Loading Playlists...</div>';
             }
             currentPlaylistPage = page;
-            
+
             try {
                 const lang = languageSelect.value;
                 const res = await fetch(`/api/saavn/playlists/top?lang=${lang}&limit=50&page=${page}`);
                 const data = await res.json();
-                
+
                 if (reqId !== currentRequestId) return;
 
                 if (data.success && data.data.results && data.data.results.length > 0) {
                     popularContainer.className = '';
-                    
+
                     let grid = document.getElementById('playlists-grid');
                     if (!append || !grid) {
                         popularContainer.innerHTML = '';
@@ -1881,17 +2027,17 @@
                         grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6 mb-8';
                         popularContainer.appendChild(grid);
                     }
-                    
+
                     // Remove existing load more button if any
                     const existingBtnWrapper = document.getElementById('load-more-playlists-wrapper');
                     if (existingBtnWrapper) existingBtnWrapper.remove();
-                    
+
                     data.data.results.forEach(playlist => {
                         let imgUrl = playlist.image || 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=2070&auto=format&fit=crop';
                         if (Array.isArray(playlist.image) && playlist.image.length > 0) {
                             imgUrl = playlist.image[playlist.image.length - 1].url || playlist.image[playlist.image.length - 1].link || imgUrl;
                         }
-                        
+
                         const card = document.createElement('div');
                         card.className = 'bg-white/5 hover:bg-white/10 p-4 rounded-xl cursor-pointer transition-colors group flex flex-col gap-3';
                         card.onclick = async () => {
@@ -1901,7 +2047,7 @@
                                 const plRes = await fetch(`/api/saavn/playlists?id=${playlist.id}`);
                                 const plData = await plRes.json();
                                 if (plReqId !== currentRequestId) return;
-                                
+
                                 if (plData.success && plData.data.songs) {
                                     popularContainer.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4";
                                     renderSongs(plData.data.songs);
@@ -1913,7 +2059,7 @@
                                 popularContainer.innerHTML = '<div class="text-red-400 text-sm py-4">Failed to load playlist.</div>';
                             }
                         };
-                        
+
                         card.innerHTML = `
                             <div class="relative aspect-square overflow-hidden rounded-lg shadow-lg">
                                 <img src="${imgUrl}" alt="${playlist.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" referrerPolicy="no-referrer" onerror="this.src='https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=2070&auto=format&fit=crop'">
@@ -1925,7 +2071,7 @@
                         `;
                         grid.appendChild(card);
                     });
-                    
+
                     // Add Load More button
                     const loadMoreWrapper = document.createElement('div');
                     loadMoreWrapper.id = 'load-more-playlists-wrapper';
@@ -1940,7 +2086,7 @@
                     };
                     loadMoreWrapper.appendChild(loadMoreBtn);
                     popularContainer.appendChild(loadMoreWrapper);
-                    
+
                 } else {
                     if (!append) {
                         popularContainer.innerHTML = '<div class="text-gray-400 text-sm py-4">No playlists found.</div>';
@@ -1959,7 +2105,8 @@
         }
 
         async function loadRadio() {
-            pushState({type: 'radio'});
+            pushState({ type: 'radio' });
+            showHomeSections(false);
             popularContainer.innerHTML = '<div class="text-gray-400 text-sm py-4">Loading Radio...</div>';
             try {
                 const lang = languageSelect.value;
@@ -2001,4 +2148,5 @@
         init();
     </script>
 </body>
+
 </html>
